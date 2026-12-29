@@ -6,10 +6,7 @@ import com.ouresults.read.service.ResultReadService;
 import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,7 +17,6 @@ import java.util.List;
 public class ResultController {
     private final ResultReadService resultReadService;
 
-    @GetMapping("/{rollNo}")
     public ApiResponse<List<ResultResponse>> getResults(
             @PathVariable
             @Pattern(regexp = "^\\d{12}$", message = "rollNo must be exactly 12 digits")

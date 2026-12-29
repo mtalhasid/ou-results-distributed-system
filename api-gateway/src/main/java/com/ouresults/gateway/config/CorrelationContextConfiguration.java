@@ -1,4 +1,4 @@
-package com.ouresults.gateway.web;
+package com.ouresults.gateway.config;
 
 import jakarta.annotation.PostConstruct;
 import io.micrometer.context.ContextRegistry;

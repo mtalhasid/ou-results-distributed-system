@@ -1,4 +1,4 @@
-package com.ouresults.gateway.validation;
+package com.ouresults.gateway.support;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;

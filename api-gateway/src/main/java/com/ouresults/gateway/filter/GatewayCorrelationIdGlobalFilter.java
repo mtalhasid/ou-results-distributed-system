@@ -1,5 +1,7 @@
-package com.ouresults.gateway.web;
+package com.ouresults.gateway.filter;
 
+import com.ouresults.gateway.config.CorrelationContextConfiguration;
+import com.ouresults.gateway.config.GatewayProblemDetailHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;

@@ -371,7 +371,7 @@ if (Test-Path -LiteralPath $statePath) {
             throw "A stack is already running with different settings. Stop it with .\scripts\stop-stack.ps1 first."
         }
         Write-Host "The requested stack is already running; no duplicate processes were started."
-        Write-Host "Gateway: http://localhost:8080"
+        Write-Host "Gateway: http://localhost:8081"
         Write-Host "Eureka:  $eurekaBaseUrl"
         foreach ($port in $existingState.ReadPorts) {
             Write-Host "Read:    http://localhost:$port (instance result-read-service:$port)"
@@ -515,7 +515,7 @@ $gatewayPort = if ($databaseSettings.ContainsKey("GATEWAY_PORT")) {
 } elseif (-not [string]::IsNullOrWhiteSpace($configuredGatewayPort)) {
     $configuredGatewayPort
 } else {
-    "8080"
+    "8081"
 }
 
 $gatewayEnvironment = @{

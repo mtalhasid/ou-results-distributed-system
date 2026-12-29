@@ -49,19 +49,19 @@ This project re-architects the portal using a layered, event-driven distributed 
 
 ## 3. Tech Stack
 
-| Layer / Service | Technologies | Key Responsibilities |
-|---|---|---|
-| **API Gateway** | Spring Cloud Gateway, Resilience4j, Project Reactor | Edge validation, token-bucket rate limiting (Redis state), Eureka routing, circuit breaker |
-| **Service Discovery** | Spring Cloud Netflix Eureka | Dynamic service registry and client-side load balancing (`lb://`) |
-| **Result Read Service** | Java 21, Spring Boot 3, Spring Data JPA, Virtual Threads | Optimized cache-aside, per-shard bulkheads, replica routing, Kafka cache warm-up |
-| **Result Ingestion Service** | Node.js 22, Express, TypeScript, Fast-CSV, Multer, Pino | Admin CSV upload streaming, college grouping, RabbitMQ batch publishing |
-| **Result Persistence Service**| Java 21, Spring Boot 3, Spring AMQP, Spring Kafka, JDBC | Batch persistence worker, multi-shard publishing saga, compensating rollbacks |
-| **Message Broker (Job Queue)**| RabbitMQ 3.13 (Docker), AMQP 0-9-1 | Durable task queues (`results.write`, `results.publish`) and Dead-Letter Queues (DLQ) |
-| **Event Streaming (Log)** | Apache Kafka (KRaft mode, Docker) | Replayable event log (`results.published`) for cache warm-up and notification consumers |
-| **Caching & Rate Limit State**| Redis 7 (Alpine Docker), Spring Data Redis | LRU result cache (10-min TTL) and distributed token-bucket rate limiting state |
-| **Sharded Databases** | PostgreSQL 16 (Neon Serverless Shards 1 & 2) | Physical sharding by college code; primary write and read-replica splitting |
-| **Benchmarking & Testing** | k6, PowerShell, Python, Matplotlib | Arrival-rate load testing, fault-injection simulations, report generation |
-| **Infrastructure** | Docker, Docker Compose, Windows PowerShell | Containerized dependencies and automated stack orchestration scripts |
+| Layer / Service | Port(s) | Technologies | Key Responsibilities |
+|---|---|---|---|
+| **API Gateway** | 8081 | Spring Cloud Gateway, Resilience4j, Project Reactor | Edge validation, token-bucket rate limiting (Redis state), Eureka routing, circuit breaker |
+| **Service Discovery** | 8761 | Spring Cloud Netflix Eureka | Dynamic service registry and client-side load balancing (`lb://`) |
+| **Result Read Service** | 8082+ (8082, 8083, … per instance) | Java 21, Spring Boot 3, Spring Data JPA, Virtual Threads | Optimized cache-aside, per-shard bulkheads, replica routing, Kafka cache warm-up |
+| **Result Ingestion Service** | 3000 | Node.js 22, Express, TypeScript, Fast-CSV, Multer, Pino | Admin CSV upload streaming, college grouping, RabbitMQ batch publishing |
+| **Result Persistence Service**| 8085 | Java 21, Spring Boot 3, Spring AMQP, Spring Kafka, JDBC | Batch persistence worker, multi-shard publishing saga, compensating rollbacks |
+| **Message Broker (Job Queue)**| 5672 (AMQP), 15672 (Management UI) | RabbitMQ 3.13 (Docker), AMQP 0-9-1 | Durable task queues (`results.write`, `results.publish`) and Dead-Letter Queues (DLQ) |
+| **Event Streaming (Log)** | 9092 | Apache Kafka (KRaft mode, Docker) | Replayable event log (`results.published`) for cache warm-up and notification consumers |
+| **Caching & Rate Limit State**| 6379 (result cache), 6380 (rate-limit state) | Redis 7 (Alpine Docker), Spring Data Redis | LRU result cache (10-min TTL) and distributed token-bucket rate limiting state |
+| **Sharded Databases** | 5432 (Neon Serverless, external) | PostgreSQL 16 (Neon Serverless Shards 1 & 2) | Physical sharding by college code; primary write and read-replica splitting |
+| **Benchmarking & Testing** | — | k6, PowerShell, Python, Matplotlib | Arrival-rate load testing, fault-injection simulations, report generation |
+| **Infrastructure** | — | Docker, Docker Compose, Windows PowerShell | Containerized dependencies and automated stack orchestration scripts |
 
 ---
 

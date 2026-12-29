@@ -1,4 +1,4 @@
-package com.ouresults.gateway.web;
+package com.ouresults.gateway.health;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;

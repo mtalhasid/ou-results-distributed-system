@@ -1,6 +1,6 @@
-package com.ouresults.gateway.validation;
+package com.ouresults.gateway.filter;
 
-import com.ouresults.gateway.web.GatewayProblemDetailHandler;
+import com.ouresults.gateway.config.GatewayProblemDetailHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

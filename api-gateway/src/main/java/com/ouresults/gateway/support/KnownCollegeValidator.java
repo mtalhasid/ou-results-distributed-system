@@ -1,4 +1,4 @@
-package com.ouresults.gateway.validation;
+package com.ouresults.gateway.support;
 
 import com.ouresults.gateway.config.CollegeCatalog;
 import jakarta.validation.ConstraintValidator;

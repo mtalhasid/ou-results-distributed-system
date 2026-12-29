@@ -9,7 +9,7 @@ and verifies that batches are ingested, grouped, and persisted to both Neon data
 #>
 [CmdletBinding()]
 param(
-    [string]$GatewayUrl = "http://localhost:8080",
+    [string]$GatewayUrl = "http://localhost:8081",
     [string]$AdminKey = "",
     [string]$CsvPath = "load-tests/seed/out/upload-sample.csv",
     [switch]$FreshExam
@@ -27,7 +27,7 @@ if (Test-Path $envPath) {
     }
 }
 
-if ($GatewayUrl -eq "http://localhost:8080" -or [string]::IsNullOrWhiteSpace($GatewayUrl)) {
+if ($GatewayUrl -eq "http://localhost:8081" -or [string]::IsNullOrWhiteSpace($GatewayUrl)) {
     $gwPort = if (-not [string]::IsNullOrWhiteSpace($env:GATEWAY_PORT)) { $env:GATEWAY_PORT } else { "8081" }
     $GatewayUrl = "http://localhost:$gwPort"
 }

@@ -1,4 +1,4 @@
-package com.ouresults.gateway.web;
+package com.ouresults.gateway.filter;
 
 import com.ouresults.gateway.dto.ApiResponse;
 import org.springframework.http.HttpHeaders;

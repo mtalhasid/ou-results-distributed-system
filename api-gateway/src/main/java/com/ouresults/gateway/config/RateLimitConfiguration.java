@@ -1,4 +1,4 @@
-package com.ouresults.gateway.ratelimit;
+package com.ouresults.gateway.filter;
 
 import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
 import org.springframework.context.annotation.Bean;

@@ -1,4 +1,4 @@
-package com.ouresults.gateway.web;
+package com.ouresults.gateway.config;
 
 import com.ouresults.gateway.dto.ApiResponse;
 import lombok.extern.slf4j.Slf4j;

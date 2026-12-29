@@ -30,7 +30,7 @@ Copy `.env.example` to `.env` and configure your database URLs:
 ```powershell
 cp .env.example .env
 ```
-Ensure your Neon PostgreSQL connection strings are set in `.env` (`SHARD_1_PRIMARY`, `SHARD_2_PRIMARY`, etc.) along with `ADMIN_API_KEY`. Optionally set `GATEWAY_PORT` (defaults to 8080 or 8081).
+Ensure your Neon PostgreSQL connection strings are set in `.env` (`SHARD_1_PRIMARY`, `SHARD_2_PRIMARY`, etc.) along with `ADMIN_API_KEY`. Optionally set `GATEWAY_PORT` (defaults to 8081).
 
 ---
 
